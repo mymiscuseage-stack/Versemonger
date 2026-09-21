@@ -49,6 +49,7 @@ Available skills (from OpenClaw system):
 - tmux — Terminal session control
 - video-frames — Video frame extraction
 - weather — Weather via wttr.in
+- karpathy-guidelines — LLM coding behavior guidelines (think first, simplicity, surgical edits, goal-driven execution); source: `skills/karpathy-guidelines/SKILL.md`, shared across Sabath, Lucius/Hermes, Codex, Claude Code
 
 ## CONFIGURATION NOTES
 
