@@ -234,6 +234,16 @@ Tidak diinisiasi kecuali Fox instruksi eksplisit.
 | Provider | Model | Billing | Status |
 |---|---|---|---|
 | OpenRouter | anthropic/claude-sonnet-4-6 | $1/1M token | [OK] |
+| NVIDIA NIM (build.nvidia.com) | Llama / DeepSeek / Qwen / Mistral / Nemotron (open-weight, OpenAI-compatible) | Free -- 1.000 credit awal (bisa naik ke 5.000), 40 RPM | [FALLBACK -- belum diverifikasi live] |
+
+**NVIDIA NIM sebagai fallback (belum diverifikasi live, riset per 2026-09-21):**
+
+- Klaim publik (1.000 kredit gratis tanpa kartu kredit, upgrade ke 5.000, limit 40 RPM, 80-100+ model, endpoint kompatibel OpenAI) **cocok dengan dokumentasi resmi NVIDIA dan beberapa sumber pihak ketiga** -- lihat referensi di bawah.
+- Base URL: `https://integrate.api.nvidia.com/v1` -- kompatibel OpenAI SDK, tinggal ganti `base_url` + `api_key` (format `nvapi-...`).
+- **Bukan pengganti 1:1 untuk Codex/Claude.** Model yang di-host adalah open-weight (Llama, DeepSeek, Qwen, Mistral, Nemotron, dll), bukan GPT atau Claude -- kualitas coding berbeda, walau ada model coding kuat (contoh: Qwen2.5-Coder, DeepSeek-Coder-V2).
+- 40 RPM cukup ketat untuk pemakaian agentic/coding yang chatty (banyak tool-call kecil per turn) -- credit juga terpakai per-request, jadi "gratis" tidak berarti tanpa batas.
+- OpenClaw dilaporkan punya provider bawaan untuk NVIDIA (docs.openclaw.ai/providers/nvidia) -- belum sempat dicek isinya karena domain itu diblokir dari environment ini. Perlu Fox cek manual atau buka dari environment lain sebelum dipasang sebagai fallback chain.
+- Rencana pemasangan: set `NVIDIA_API_KEY` di env, tambahkan sebagai provider kedua/fallback di config OpenClaw (bukan pengganti default), baru dites live sebelum diandalkan saat kredit Codex habis.
 
 **Important Paths:**
 ```

@@ -55,6 +55,7 @@ Available skills (from OpenClaw system):
 - Memory search requires embedding provider (OpenAI API key) — currently UNAVAILABLE
 - Model: openrouter/anthropic/claude-sonnet-4-6
 - Timezone: Asia/Jakarta (WIB, GMT+7)
+- Fallback candidate (belum live): NVIDIA NIM — base URL `https://integrate.api.nvidia.com/v1`, key format `nvapi-...`, free tier 1.000 credit / 40 RPM. Detail dan caveat di SABATH-BOOTSTRAP.md § 9 ENVIRONMENT.
 
 ## WORKSPACE CONVENTIONS
 
