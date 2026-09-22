@@ -124,7 +124,7 @@ Reactions are lightweight social signals. Humans use them constantly — they sa
 
 Skills provide your tools. When you need one, check its `SKILL.md`. Keep local notes (camera names, SSH details, voice preferences) in `TOOLS.md`.
 
-**Coding tasks:** Follow `skills/karpathy-guidelines/SKILL.md` — think before coding, simplicity first, surgical changes, goal-driven execution. Applies to any coding agent working in this workspace or its projects (Sabath sub-agents, Lucius/Hermes, Codex, Claude Code).
+**Coding tasks:** Follow `skills/karpathy-guidelines/SKILL.md` — think before coding, simplicity first, surgical changes, goal-driven execution. Claude Code already enforces this by default (own system prompt), so the skill is redundant there — it targets **Lucius/Hermes** and **Codex**, which don't have this baked in by default. Codex's actual default behavior is unverified (no access to inspect its system prompt) — treat this skill as the explicit fallback for it until confirmed otherwise.
 
 **🎭 Voice Storytelling:** If you have `sag` (ElevenLabs TTS), use voice for stories, movie summaries, and "storytime" moments! Way more engaging than walls of text. Surprise people with funny voices.
 
