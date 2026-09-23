@@ -40,6 +40,7 @@ Available skills (from OpenClaw system):
 - discord — Discord message operations
 - healthcheck — Host security audit
 - meme-maker — Meme generation
+- n8n — Self-hosted workflow automation (webhook/cron-triggered); lihat "N8N — AUTOMATION LAYER" di bawah
 - nano-pdf — PDF editing
 - node-connect — OpenClaw mobile node pairing
 - notion — Notion CLI/API
@@ -49,6 +50,39 @@ Available skills (from OpenClaw system):
 - tmux — Terminal session control
 - video-frames — Video frame extraction
 - weather — Weather via wttr.in
+
+## N8N — AUTOMATION LAYER
+
+**Peran:** n8n bukan sub-agent — dia tidak mengambil keputusan. Posisinya
+"tangan" otomatis di bawah Sabath: menjalankan automasi terjadwal (cron)
+atau event-driven (webhook) yang bukan tugas satu-shot percakapan.
+
+**Lokasi & akses:**
+- Compose file: `n8n/docker-compose.yml` (root repo)
+- UI: http://localhost:5678 — jalan di mesin Fox (Windows/WSL2), bukan di
+  sandbox tempat Sabath/sub-agent eksekusi
+- Data: named volume Docker `n8n_data`, persisten, timezone `Asia/Jakarta`
+
+**Arah komunikasi:**
+1. **Sabath → n8n (dispatch):** Sabath panggil Webhook node n8n via HTTP
+   kalau butuh automasi yang lebih pas dijalankan sebagai workflow
+   (multi-step, terjadwal, integrasi API eksternal) daripada script
+   sekali pakai.
+2. **n8n → Sabath (notify):** Sabath bukan server yang standby nerima
+   HTTP request langsung, jadi jalur baliknya lewat **Discord** — n8n
+   post event ke channel tertentu, Sabath baca lewat skill `discord`.
+   Bergantung pada Discord bot setup (lihat blocker di SABATH-BOOTSTRAP.md).
+
+**Batasan otonomi** (turunan dari Autonomy Boundaries di SABATH-BOOTSTRAP.md):
+- Workflow yang sifatnya baca-data/notifikasi → Sabath boleh pantau &
+  proses langsung.
+- Workflow yang aksinya irreversible (kirim pesan ke luar, posting
+  publik, transaksi) → tetap butuh approval Fox eksplisit sebelum
+  di-trigger, sama seperti aksi irreversible lainnya.
+
+**Keamanan:** Credentials dan `N8N_ENCRYPTION_KEY` yang tersimpan di n8n
+diperlakukan setara konteks Fox — tidak boleh diekspos ke sistem eksternal
+tanpa izin eksplisit (Red Line di AGENTS.md).
 
 ## CONFIGURATION NOTES
 

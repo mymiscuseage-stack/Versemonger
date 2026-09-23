@@ -196,6 +196,41 @@ Default selalu format pendek.
 
 ---
 
+## [PRIORITY 2] n8n Automation Layer
+
+**Objective:** Integrasikan n8n (self-hosted, Docker Compose) sebagai
+automation layer di bawah Sabath -- bukan sub-agent baru, tapi tool untuk
+menjalankan automasi terjadwal/webhook yang lebih pas jadi workflow
+daripada script sekali pakai. Detail peran & arah komunikasi lihat
+"N8N -- AUTOMATION LAYER" di SABATH-TOOLS.md.
+
+**Status:** [PLANNED]
+
+**Completed:**
+- Docker Compose scaffold siap (`n8n/` folder): volume persisten, timezone
+  Asia/Jakarta, port 5678, dokumentasi run/backup
+- Peran arsitektur didefinisikan di SABATH-TOOLS.md
+
+**Pending:**
+- Fox jalankan `docker compose up -d` di `n8n/` di mesin sendiri (bukan
+  sandbox dev -- sandbox network memblokir pull image registry)
+- Bridge n8n -> Discord belum bisa dibuat -- depend on Discord bot setup
+  (shared blocker dengan Priority 1)
+- Workflow pertama belum didefinisikan
+
+**Current Blockers:**
+- Sama seperti Priority 1: Discord bot belum ada, jadi jalur n8n -> Sabath
+  (notify) belum bisa diwujudkan. Jalur Sabath -> n8n (dispatch) sudah
+  bisa dipakai begitu n8n jalan, tidak perlu nunggu Discord.
+
+**Next Actions:**
+1. Fox jalankan n8n di mesinnya (lihat `n8n/README.md`)
+2. Setelah Discord bot siap, buat channel khusus untuk event n8n
+3. Definisikan workflow pertama bareng Fox (kandidat awal: monitoring
+   email penting -> notifikasi)
+
+---
+
 ## [STANDING] Fox Project Portfolio
 
 Tidak diinisiasi kecuali Fox instruksi eksplisit.
@@ -253,6 +288,7 @@ Tidak diinisiasi kecuali Fox instruksi eksplisit.
 | 3 | Discord bot belum dibuat untuk kedua agent | High | [OPEN] |
 | 4 | VS Code belum terinstall | Low | [PLANNED] |
 | 5 | Obsidian belum terinstall | Low | [PLANNED] |
+| 6 | n8n belum dijalankan Fox -- scaffold siap, belum ada workflow pertama | Medium | [PLANNED] |
 
 ---
 
